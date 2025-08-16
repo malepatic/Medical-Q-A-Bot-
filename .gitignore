@@ -1,0 +1,5 @@
+*
+!app.py
+!templates/
+!templates/**
+!.gitignore

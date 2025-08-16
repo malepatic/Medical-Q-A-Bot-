@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="header-icon">🏥</div>
+            <div class="header-text">
+                <h1>Medical AI Assistant</h1>
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span>Powered by AI • Available 24/7</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="warning-banner">
+            <span class="warning-icon">⚠️</span>
+            <div class="warning-text">
+                <strong>AI-Generated Content:</strong> This assistant provides informational responses only. 
+                Always consult qualified healthcare professionals for medical advice, diagnosis, or treatment.
+            </div>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="welcome-message" id="welcomeMessage">
+                <div class="welcome-icon">🩺</div>
+                <h2 class="welcome-title">Welcome to Your Health Assistant</h2>
+                <p class="welcome-subtitle">
+                    I'm here to help answer your health-related questions and provide general medical information.
+                </p>
+                <div class="quick-topics">
+                    <button class="topic-button" onclick="sendQuickMessage('What are common cold symptoms?')">Common Cold</button>
+                    <button class="topic-button" onclick="sendQuickMessage('How can I improve my sleep?')">Sleep Health</button>
+                    <button class="topic-button" onclick="sendQuickMessage('What foods boost immunity?')">Nutrition</button>
+                    <button class="topic-button" onclick="sendQuickMessage('How to manage stress?')">Mental Health</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-input-container">
+            <div class="chat-input-wrapper">
+                <input 
+                    type="text" 
+                    class="chat-input" 
+                    id="messageInput" 
+                    placeholder="Ask your health question..."
+                    onkeypress="handleKeyPress(event)"
+                >
+                <button class="send-button" id="sendButton" onclick="sendMessage()">
+                    ➤
+                </button>
+            </div>
+            <div class="disclaimer">
+                This is an AI assistant. Not a substitute for professional medical advice.
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
